@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>SyntaxTools</RootNamespace>
+    <AssemblyName>SyntaxTools</AssemblyName>
+    <IsPackable>true</IsPackable>
+    <PackageId>SyntaxTools</PackageId>
+    <PackageVersion>0.1.0-preview.1</PackageVersion>
+    <Description>Reusable syntax classification and editor language services.</Description>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageRequireLicenseAcceptance>false</PackageRequireLicenseAcceptance>
+    <Authors>SyntaxTools contributors</Authors>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageTags>syntax-highlighting;editor;completion;intellisense;text</PackageTags>
+    <RepositoryType>git</RepositoryType>
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <RepositoryUrl>https://github.com/Hex-Coded/SyntaxTools</RepositoryUrl>
+    <PackageProjectUrl>https://github.com/Hex-Coded/SyntaxTools</PackageProjectUrl>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="../../LICENSE" Pack="true" PackagePath="/" />
+    <None Include="../../README.md" Pack="true" PackagePath="/" />
+  </ItemGroup>
+</Project>
