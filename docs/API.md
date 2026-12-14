@@ -13,6 +13,8 @@ All public contracts are in `SyntaxTools` and `SyntaxTools.Intellisense`. No typ
 | `SyntaxScope` | Dot-separated, normalized lowercase scope with parent and specificity. |
 | `SyntaxScopes` | Shared scope values, e.g. `Keyword`, `KeywordControl`, `Type`, `Number`, `CommentLine`. Integrations may create custom scopes. |
 | `SyntaxLanguageIds` | Neutral `PlainText` identifier (`"plain"`). Adapters define their own language IDs. |
+| `SyntaxDefaultPalette` | Shared read-only dark foreground palette and hierarchical scope fallback. Hosts may override colors without changing language classifications. |
+| `SyntaxScopeResolution` | Orders exact and inherited scopes for theme overlays. Hosts can supply their own language suffixes. |
 | `SyntaxSpanFlattener` | Converts potentially overlapping spans into ordered, nonoverlapping spans for rendering. |
 
 Coordinates are zero-based UTF-16 code-unit offsets into the supplied .NET string (not byte offsets or Unicode scalar indices). Ranges are half-open. A classifier can use the requested range, but returned span coordinates refer to the original document. The contract does not require incremental classification; the host and adapter decide how to schedule and cache it.

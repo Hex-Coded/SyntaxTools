@@ -43,4 +43,20 @@ public sealed class SyntaxContractTests
         IReadOnlyList<SyntaxSpan> actual = SyntaxSpanFlattener.Flatten(spans, 7);
         Assert.Equal(new[] { (0, 4), (5, 2) }, actual.Select(span => (span.Start, span.Length)).ToArray());
     }
+    [Fact]
+    public void DefaultPaletteResolvesSpecificAndUnknownScopesWithoutAConsumerWhitelist()
+    {
+        Assert.Equal(SyntaxDefaultPalette.Colors["function"], SyntaxDefaultPalette.Resolve(new SyntaxScope("function.future.hlsl")));
+        Assert.Equal(SyntaxDefaultPalette.Colors["variable.material"], SyntaxDefaultPalette.Resolve(new SyntaxScope("variable.material.hlsx")));
+        Assert.Equal(SyntaxDefaultPalette.Colors["text"], SyntaxDefaultPalette.Resolve(new SyntaxScope("future.unknown")));
+        Assert.NotEqual(SyntaxDefaultPalette.Resolve(SyntaxScopes.Function), SyntaxDefaultPalette.Resolve(SyntaxScopes.Text));
+        Assert.NotEqual(SyntaxDefaultPalette.Resolve(SyntaxScopes.VariableParameter), SyntaxDefaultPalette.Resolve(new SyntaxScope("variable.material.hlsx")));
+    }
+
+    [Fact]
+    public void QualifiedThemeScopesPrecedeGenericFallbacks()
+    {
+        IReadOnlyList<SyntaxScope> candidates = SyntaxScopeResolution.Candidates(new SyntaxScope("function.builtin.audio.hlsx"), new[] { "hlsx" });
+        Assert.Equal(new[] { "function.builtin.audio.hlsx", "function.builtin.hlsx", "function.hlsx", "function.builtin.audio", "function.builtin", "function" }, candidates.Select(scope => scope.Value));
+    }
 }
